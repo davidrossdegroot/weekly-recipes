@@ -26,7 +26,17 @@ class MenuGenerator
             bread: ['sourdough bread'],
             pantry: ['beef broth']
           },
-          notes: 'Makes great leftovers'
+          notes: 'Makes great leftovers',
+          instructions: [
+            'Cut beef into 1-inch cubes, season with salt and pepper',
+            'Brown beef in large pot with oil over medium-high heat (5-7 min)',
+            'Add diced onion, carrots, celery and cook 5 minutes',
+            'Add cubed potatoes, 4 cups beef broth, bay leaf',
+            'Bring to boil, reduce to simmer, cover and cook 2-3 hours',
+            'Stir occasionally, add water if needed',
+            'Season with salt, pepper, herbs to taste',
+            'Serve hot with crusty bread on the side'
+          ]
         },
         {
           name: 'Homemade chicken noodle soup + grilled cheese',
@@ -37,7 +47,18 @@ class MenuGenerator
             bread: ['sourdough bread'],
             dairy: ['cheddar cheese', 'butter']
           },
-          notes: 'Perfect for meal prep'
+          notes: 'Perfect for meal prep',
+          instructions: [
+            'Place whole chicken in large pot, cover with water, add salt',
+            'Bring to boil, reduce heat and simmer 1 hour',
+            'Remove chicken, let cool, shred meat off bones',
+            'Strain broth or use 8 cups chicken broth',
+            'Dice carrots, celery, onion and sauté in pot 5 minutes',
+            'Add broth, bring to boil, add egg noodles',
+            'Cook noodles 8-10 minutes until tender',
+            'Add shredded chicken back in, season to taste',
+            'For grilled cheese: butter bread, add cheese, grill both sides until golden'
+          ]
         },
         {
           name: 'TJ\'s pizza dough with homemade toppings + Caesar salad',
@@ -48,7 +69,18 @@ class MenuGenerator
             produce: ['pizza vegetables'],
             prepared: ['Caesar salad kit']
           },
-          notes: 'Fun family activity'
+          notes: 'Fun family activity',
+          instructions: [
+            'Remove pizza dough from fridge 30 minutes before using',
+            'Preheat oven to 475°F with pizza stone/baking sheet inside',
+            'Roll out dough on floured surface to desired thickness',
+            'Transfer to parchment paper',
+            'Spread thin layer of sauce, leaving 1-inch border',
+            'Add shredded mozzarella, pepperoni, vegetables',
+            'Slide pizza (on parchment) onto hot stone/sheet',
+            'Bake 12-15 minutes until crust is golden and cheese bubbles',
+            'Let cool 5 minutes, slice and serve with Caesar salad'
+          ]
         }
       ],
       quick: [
@@ -58,7 +90,14 @@ class MenuGenerator
             frozen: ['orange chicken', 'broccoli or snap peas'],
             pantry: ['rice']
           },
-          notes: 'Kid-friendly, 20 minutes'
+          notes: 'Kid-friendly, 20 minutes',
+          instructions: [
+            'Start rice: 1 cup rice + 2 cups water, bring to boil, simmer 15-18 min',
+            'Heat orange chicken per package (usually microwave 4-5 min or oven 375°F for 20 min)',
+            'Steam frozen vegetables: microwave with 2 tbsp water, covered, 3-4 minutes',
+            'Or sauté vegetables in pan with a bit of oil until tender',
+            'Serve orange chicken over rice with vegetables on the side'
+          ]
         },
         {
           name: 'TJ\'s frozen lasagna + salad',
@@ -67,7 +106,16 @@ class MenuGenerator
             produce: ['salad greens'],
             pantry: ['salad dressing']
           },
-          notes: 'Easy backup meal'
+          notes: 'Easy backup meal',
+          instructions: [
+            'Preheat oven to 375°F (check package instructions)',
+            'Remove lasagna from plastic packaging, keep in tray',
+            'Cover with foil and bake 60-75 minutes',
+            'Remove foil last 10 minutes to brown top',
+            'Check center is hot (165°F)',
+            'Let rest 5-10 minutes before cutting',
+            'Meanwhile, prepare simple salad with greens and dressing'
+          ]
         },
         {
           name: 'Pasta with TJ\'s sauce + salad',
@@ -76,7 +124,15 @@ class MenuGenerator
             frozen: ['meatballs'],
             produce: ['salad greens']
           },
-          notes: 'Quick and satisfying'
+          notes: 'Quick and satisfying',
+          instructions: [
+            'Bring large pot of salted water to boil',
+            'Heat marinara sauce in separate pan over medium heat',
+            'Cook frozen meatballs per package (microwave or add to sauce)',
+            'Add fresh pasta to boiling water, cook 2-3 minutes until al dente',
+            'Drain pasta, toss with sauce and meatballs',
+            'Serve with simple green salad on the side'
+          ]
         }
       ],
       medium: [
@@ -87,7 +143,18 @@ class MenuGenerator
             pantry: ['beans', 'diced tomatoes', 'cornbread mix', 'mild chili spices'],
             produce: ['onion']
           },
-          notes: 'Great leftovers for lunches'
+          notes: 'Great leftovers for lunches',
+          instructions: [
+            'Brown ground turkey in large pot over medium heat, breaking it up (8-10 min)',
+            'Add diced onion, cook until softened (5 min)',
+            'Add diced tomatoes (2 cans), drained beans (2 cans), 1 cup water',
+            'Season with chili powder, cumin, garlic powder, salt to taste',
+            'Bring to boil, reduce heat and simmer 30 minutes, stirring occasionally',
+            'Meanwhile, prepare cornbread per package instructions',
+            'Usually: mix cornbread mix with egg and milk, pour in greased pan',
+            'Bake at 400°F for 15-20 minutes until golden',
+            'Serve chili hot with cornbread on the side'
+          ]
         }
       ]
     }
@@ -263,14 +330,23 @@ class MenuGenerator
                       end
       
       content += "## #{day.capitalize}#{category_note}\n"
-      content += "**Dinner:** #{info[:meal][:name]}\n"
-      
+      content += "**Dinner:** #{info[:meal][:name]}\n\n"
+
       # List ingredients by category
+      content += "**Ingredients:**\n"
       info[:meal][:ingredients].each do |category, ingredients|
         ingredients.each { |ingredient| content += "- #{ingredient}\n" }
       end
-      
-      content += "- #{info[:meal][:notes]}\n" if info[:meal][:notes]
+
+      # Add cooking instructions
+      if info[:meal][:instructions]
+        content += "\n**Instructions:**\n"
+        info[:meal][:instructions].each_with_index do |step, index|
+          content += "#{index + 1}. #{step}\n"
+        end
+      end
+
+      content += "\n*#{info[:meal][:notes]}*\n" if info[:meal][:notes]
       content += "\n"
     end
     
